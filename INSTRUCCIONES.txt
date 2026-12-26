@@ -1,0 +1,97 @@
+====================================================================
+   INSTRUCTIVO — Cómo ejecutar el scraper de noticias de La Prensa
+====================================================================
+
+Archivo del script:
+   scraper_noticias_honduras.py
+
+IMPORTANTE: en tu PC, en la terminal usá el comando  "py"  (NO "python").
+            "python" apunta a otra instalación que no tiene las librerías.
+
+
+--------------------------------------------------------------------
+ PASO 0 (una sola vez): instalar las librerías
+--------------------------------------------------------------------
+Ya están instaladas, pero si alguna vez falla, abrí PowerShell y ejecutá:
+
+   py -m pip install requests beautifulsoup4 reportlab
+
+
+--------------------------------------------------------------------
+ PASO 1: abrir la terminal en la carpeta del script
+--------------------------------------------------------------------
+Opción fácil:
+   1. Abrí el Explorador de archivos.
+   2. Entrá a:  Documentos \ C++ \ Claude \ Scraper
+   3. Hacé clic en la barra de direcciones (arriba), escribí:  powershell
+      y presioná Enter.
+   -> Se abre una terminal YA ubicada en la carpeta correcta.
+
+
+--------------------------------------------------------------------
+ PASO 2: ejecutar el script
+--------------------------------------------------------------------
+Forma A — te pregunta la palabra clave:
+
+   py scraper_noticias_honduras.py
+
+   (Te aparecerá:  "Ingrese la palabra clave a buscar:"  -> escribís y Enter)
+
+
+Forma B — le pasás la palabra clave directo (usá comillas):
+
+   py scraper_noticias_honduras.py "San Pedro Sula"
+
+
+Forma C — palabra clave + rango de fechas (inicio y fin, formato AAAA-MM-DD):
+
+   py scraper_noticias_honduras.py "economia" 2022-01-01 2025-12-31
+
+   Ejemplos:
+   py scraper_noticias_honduras.py "infraestructura" 2024-01-01 2025-12-31
+   py scraper_noticias_honduras.py "Xiomara Castro"  2023-01-01 2025-12-31
+
+
+--------------------------------------------------------------------
+ PASO 3: ver los resultados
+--------------------------------------------------------------------
+Al terminar, en la carpeta "Noticias_Filtradas" (junto al script) aparece:
+
+   noticias_filtradas.pdf    <- como tu documento de Word (para leer/imprimir)
+
+OJO: cada vez que ejecutás el script, este archivo se REEMPLAZA con la
+     nueva búsqueda. Si querés conservar uno, renombralo o movelo antes
+     de correr otra búsqueda.
+
+En la terminal también verás un resumen, por ejemplo:
+   "Se encontraron 40 noticias, se eliminaron 3 duplicadas, 37 guardadas..."
+
+
+--------------------------------------------------------------------
+ COSAS A TENER EN CUENTA
+--------------------------------------------------------------------
+* Cobertura de fechas: La Prensa llega a años anteriores (cubre desde
+  ~2015 en adelante, incluyendo 2022-2023).
+
+* Si querés MÁS noticias de La Prensa (a cambio de más tiempo), abrí el
+  script con el Bloc de notas y subí estos números (están cerca del inicio):
+     MAX_SITEMAPS_LP   = 6     -> cuántos "índices" de La Prensa revisa
+     MAX_ARTICULOS_LP  = 80    -> cuántos artículos descarga como máximo
+     PAUSA_LP          = 0.4   -> pausa entre descargas (no bajar de 0.2)
+
+
+--------------------------------------------------------------------
+ SI ALGO SALE MAL
+--------------------------------------------------------------------
+* "py no se reconoce..."  -> reinstalá Python desde python.org marcando
+                             la casilla "Add Python to PATH".
+
+* "ModuleNotFoundError: No module named 'requests'" (o similar)
+   -> ejecutá de nuevo el PASO 0 (instalar librerías).
+
+* El proceso parece "colgado" -> está descargando/deduplicando artículos.
+   Esperá, o usá un rango de fechas más corto.
+
+* Para CANCELAR una ejecución en curso: presioná  Ctrl + C  en la terminal.
+====================================================================
+
